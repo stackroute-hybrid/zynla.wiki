@@ -87,7 +87,7 @@ The proposed external APIs to be used by Zynla are:
 * Semantic Search: Oxygen (Under development in StackRoute)
 
 The following figure shows the high-level architecture of Zynla.
-
+![High Level Architecture](highlevel_architecture.PNG)
 
 
 ## References
