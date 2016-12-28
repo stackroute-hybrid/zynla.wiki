@@ -3,7 +3,8 @@
 Based on research [1], one primary design problem of search engines is its solitary nature. Searches take the form of an isolated interaction among the user and the search engine. Due to this drawback, search engines overlook the experience of users, which is useful for offering a more accurate result list in comparison to the others with similar preferences. The second inherent problem is one-size-fits-all, which means that irrespective of having different preferences, several users get the same results when they use the same query.
 
 ## Objective
-To create a platform to search the Web collaboratively and provide relevant search results through semantic search.
+To create a platform to search the Web collaboratively. 
+Provide relevant search results through collaborative activities and semantic search
 ## Goal
 
 * Minimize search time to find relevant documents
@@ -44,7 +45,7 @@ The system for a search made by a user, should prioritize search results as:
 3. Documents returned by the semantic search engine.
 4. Documents returned by the Search Provider (Google, Bing, Yahoo)
 
-## Architecture
+## High Level Architecture
 
 ### Frontend 
 User Interface to search collaboratively, manage pockets and teams.
@@ -60,43 +61,43 @@ As shown in the UI prototype above, results are sorted by priority as:
 * Results of semantic search 
 * Results of public search engine
 Also, in the UI prototype above:
-* User can click **Mark Irrelevant** to hide a result from appearing further in the team search
-* User can click **Add** to add the search result in a new Domain or to an existing one.
+
+User can click **Mark Irrelevant** to hide a result from appearing further in the team search
+User can click **Add** to add the search result in a new Domain or to an existing one.
 
 The Add New Domain/Statement UI Prototype is shown in Figure 2.
 
 [[images/add_domain_statement_prototype.PNG]]
 
 As shown in the UI prototype above, a user can:
-* Save a search result to an existing domain or in a new domain.
+* Save a search result to an existing pocket or in a new pocket.
 * Add a statement describing the search results. User can use hashtags in a statement or a keyword-generator module will internally extract the relevant keywords (Read concepts)
 * Specify context in which the search result will be saved.
-* Set weightage for the statement with respect to the domain (Objective of the search).
+* Set weightage for the statement with respect to the objective of the search.
 * Optionally set additional properties to entities (Need to close on entities, relationships to which additional properties can be added). 
 
 The Pockets UI Prototype is shown in Figure 3.
 [[images/pocket_ui__prototype.PNG]]
 
-As shown in the UI prototype above:
-* User can tab through the existing pockets and view saved results.
-* For a pocket, user can add links/resources and write blogs to drive the search objective of the pocket to a conclusion.
-* User can like or dislike a result
-* User can add comments to the result
-* User can edit a result
-* User can move a result to another pocket
-* User (with appropriate permission) can delete a result 
+As shown in the UI prototype above, a user can:
+* Navigate between the existing pockets and view saved results.
+* Add links/resources and write blogs to drive the search objective of the pocket to a conclusion.
+* Like or dislike a result
+* Add comments to the result
+* Edit a result
+* Move a result to another pocket
+* Delete a result (with appropriate permission set) 
 
 ### Backend Servers
 1. Express Server with routes. 
 2. Search service a NodeJS instances, running on Docker. This core service interacts with the three search sources: Graph (Neo4J), Semantic, and Search Provider for a search job.
 3. User service a NodeJS instances, running on Docker. This service handles user authentication, role-based access-control, and team management of the application using external authentication APIs and local MongoDB instance.
-3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets stored in .
+3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets stored in MongoDB.
  
 ### Backend Data Stores
 **Rediss**
-* Activities 
+* User Activities 
 * Likes and dislikes
-* User subscriptions
 * Results marked irreverent by users
 
 **Neo4J**
@@ -123,6 +124,36 @@ The following figure shows the high-level architecture of Zynla.
 
 [[images/highlevel_architecture.PNG]]
 
+## Collaborative Search Concept Ontology
+###The Building Blocks - Entities
+
+* Search starts with a domain. 
+* Statements makes up a domain.
+* Concepts appear within statements.
+* Statement appear within a context. Context act as glue between concept and statement.
+* The concepts, the statements, and the contexts are all made by users.
+
+Based on the preceding listing, entities are modeled as: Domain, Statement, Concept, Context, and User
+
+###The Binders - Relationships
+
+* A DOMAIN is **comprised** of STATEMENTS
+* A STATEMENT is made **in** a CONTEXT
+* A CONCEPT occurs **at** a CONTEXT
+* CONCEPTS connected **to** other CONCEPTS are part **of** a STATEMENT
+* STATEMENT, CONTEXT, and CONCEPT are made **by** USER
+
+The bold keywords in the preceding listing are the relationships between the entities.
+
+Figure 4 shows the graph generated by a first save on a domain.
+
+[[images/First_Graph.PNG]]
+
+Figure 5 shows the graph generated for multiple users, statements, and contexts.
+
+[[images/Second_Multiple_Entities_Graph.PNG]]
+
+Figure 5 shows the graph in Neo4J.
 
 ## References
 
