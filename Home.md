@@ -47,32 +47,50 @@ The system for a search made by a user, should prioritize search results as:
 ## Architecture
 
 ### Frontend 
-User Interface to search collaboratively, and manage pockets and teams.
+User Interface to search collaboratively, manage pockets and teams.
 
-The interface in Figure 1 show the results returned by Zynla for a Search.
+The Search Result UI Prototype in Figure 1 show the results returned by Zynla for a Search.
 
+[[images/ui_search_result_prototype.PNG]]
 
+Figure 1: Search Result UI Prototype  
+As shown in the UI prototype above, results are sorted by priority as:
+* Results of team pocket 
+* Results of public pockets 
+* Results of semantic search 
+* Results of public search engine
+Also, in the UI prototype above:
+* User can click **Mark Irrelevant** to hide a result from appearing further in the team search
+* User can click **Add** to add the search result in a new Domain or to an existing one.
 
+The Add New Domain/Statement UI Prototype is shown in Figure 2.
 
+[[images/add_domain_statement_prototype.PNG]]
+
+As shown in the UI prototype above:
+* User can save a search result to an existing domain or in a new domain.
+* User can add a statement describing the search results. User can use hashtags in a statement or a keyword-generator module will internally extract the relevant keywords (Read concepts)
+* Users can specify context in which the search result will be saved.
+* User can set weightage for the statement with respect to the domain (Objective of the search).
 
 ### Backend Servers
 1. Express Server with routes. 
 2. Search service a NodeJS instances, running on Docker. This core service interacts with the three search sources: Graph (Neo4J), Semantic, and Search Provider for a search job.
 3. User service a NodeJS instances, running on Docker. This service handles user authentication, role-based access-control, and team management of the application using external authentication APIs and local MongoDB instance.
-3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets .
+3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets stored in .
  
 ### Backend Data Stores
 **Rediss**
 * Activities 
 * Likes and dislikes
 * User subscriptions
-* Irreverent Results
+* Results marked irreverent by users
 
 **Neo4J**
 Collaborative Search Concept Ontology
 
 **MongoDB** 
-Team, Search 
+Team, Search Term
 
 ### Communication
 Communication is essential for the success of collaborative search. Since mainstream web browsers and search engines don’t incorporate communication tools, Zynla incorporates Team Chat and Instant messaging as the communication channels during a collaborative search. 
@@ -87,7 +105,8 @@ The proposed external APIs to be used by Zynla are:
 * Semantic Search: Oxygen (Under development in StackRoute)
 
 The following figure shows the high-level architecture of Zynla.
-![High Level Architecture](highlevel_architecture.PNG)
+
+[[images/highlevel_architecture.PNG]]
 
 
 ## References
