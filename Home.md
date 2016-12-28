@@ -10,7 +10,7 @@ To create a platform to search the Web collaboratively and provide relevant sear
 * Easily find relevant document with zero or minimal search expertise
 * Take advantage of search preferences of domain experts
 * Take advantage of diverse experience and expertise levels of community members on a subject matter
-* * Take advantage of similarity and repetition of queries of search communities as a source of recommendations
+* Take advantage of similarity and repetition of queries of search communities as a source of recommendations
 * Take advantage of semantic search capabilities
 
 ## Use Cases
@@ -37,24 +37,44 @@ An end-user should be able to:
 * Collaborate with online team members during search in form of chats and Instant Messaging.
 * Blog, add links, and other resources in a pocket to arrive at the final objective of the search.
 
-The system:
-For a search made by a user, prioritizes search results as:
+The system for a search made by a user, should prioritize search results as:
 
-1. Documents matching the search present (if) in the team pocket.
-2. Documents matching the search present (if) in public pockets.
+1. Documents matching the search (if) present in the team pocket.
+2. Documents matching the search (if) present in public pockets.
 3. Documents returned by the semantic search engine.
 4. Documents returned by the Search Provider (Google, Bing, Yahoo)
 
-
-
-
 ## Architecture
 
-### Client Side
+### Frontend 
+User Interface to search collaboratively, and manage pockets and teams.
+
+### Backend Servers
+1. Express Server with routes. 
+2. Search service a NodeJS instances, running on Docker. This core service interacts with the three search sources: Graph (Neo4J), Semantic, and Search Provider for a search job.
+3. User service a NodeJS instances, running on Docker. This service handles user authentication, role-based access-control, and team management of the application using external authentication APIs and local MongoDB instance.
+3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets .
+ 
+### Backend Data Stores
+**Rediss**
+* Activities 
+* Likes and dislikes
+* User subscriptions
+* Irreverent Results
+
+**Neo4J**
+Collaborative Search Concept Ontology
+
+**MongoDB** 
+Team, Search 
+
+### Communication
+Communication is essential for the success of collaborative search. Since mainstream web browsers and search engines don’t incorporate communication tools, Zynla incorporates Team Chat and Instant messaging as the communications channels during a collaborative search. 
 
 
+The following figure shows the high-level architecture of Zynla.
 
-Communication: Since mainstream web browsers and search engines don’t incorporate communication tools (which are important for facilitating remote collaborative search [24]), respondents often employed out-of-band communication channels. Email was the most common communication tool, involved in 46.8% of the searches. Other communication channels used were talking on the phone (27.5%), text messaging/SMS (30.3%), and instant messaging (12.8%). Videoconferencing was rare; only one participant reported employing it as a communications channel during a collaborative search. 
+
 
 ## References
 [1] (Resnick and Varian, 1997; Balabanovic and Sho-ham, 1997; Schafer et al., 1999; Jameson and Smyth, 2007; Smyth, 2007; Morris, 2008).
