@@ -1,6 +1,6 @@
 # Project Zynla
 ## Background
-Based on research, one primary design problem of search engines is its solitary nature. Searches take the form of an isolated interaction among the user and the search engine. Due to this drawback, search engines overlook the experience of users, which is useful for offering a more accurate result list in comparison to the others with similar preferences. The second inherent problem is one-size-fits-all, which means that irrespective of having different preferences, several users get the same results when they use the same query [1].
+Based on research [1], one primary design problem of search engines is its solitary nature. Searches take the form of an isolated interaction among the user and the search engine. Due to this drawback, search engines overlook the experience of users, which is useful for offering a more accurate result list in comparison to the others with similar preferences. The second inherent problem is one-size-fits-all, which means that irrespective of having different preferences, several users get the same results when they use the same query.
 
 ## Objective
 To create a platform to search the Web collaboratively and provide relevant search results through semantic search.
@@ -67,11 +67,24 @@ The Add New Domain/Statement UI Prototype is shown in Figure 2.
 
 [[images/add_domain_statement_prototype.PNG]]
 
+As shown in the UI prototype above, a user can:
+* Save a search result to an existing domain or in a new domain.
+* Add a statement describing the search results. User can use hashtags in a statement or a keyword-generator module will internally extract the relevant keywords (Read concepts)
+* Specify context in which the search result will be saved.
+* Set weightage for the statement with respect to the domain (Objective of the search).
+* Optionally set additional properties to entities (Need to close on entities, relationships to which additional properties can be added). 
+
+The Pockets UI Prototype is shown in Figure 3.
+[[images/pocket_ui__prototype.PNG]]
+
 As shown in the UI prototype above:
-* User can save a search result to an existing domain or in a new domain.
-* User can add a statement describing the search results. User can use hashtags in a statement or a keyword-generator module will internally extract the relevant keywords (Read concepts)
-* Users can specify context in which the search result will be saved.
-* User can set weightage for the statement with respect to the domain (Objective of the search).
+* User can tab through the existing pockets and view saved results.
+* For a pocket, user can add links/resources and write blogs to drive the search objective of the pocket to a conclusion.
+* User can like or dislike a result
+* User can add comments to the result
+* User can edit a result
+* User can move a result to another pocket
+* User (with appropriate permission) can delete a result 
 
 ### Backend Servers
 1. Express Server with routes. 
@@ -87,9 +100,11 @@ As shown in the UI prototype above:
 * Results marked irreverent by users
 
 **Neo4J**
+
 Collaborative Search Concept Ontology
 
 **MongoDB** 
+
 Team, Search Term
 
 ### Communication
@@ -110,4 +125,5 @@ The following figure shows the high-level architecture of Zynla.
 
 
 ## References
+
 [1] (Resnick and Varian, 1997; Balabanovic and Sho-ham, 1997; Schafer et al., 1999; Jameson and Smyth, 2007; Smyth, 2007; Morris, 2008).
