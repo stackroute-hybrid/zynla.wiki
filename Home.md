@@ -49,6 +49,12 @@ The system for a search made by a user, should prioritize search results as:
 ### Frontend 
 User Interface to search collaboratively, and manage pockets and teams.
 
+The interface in Figure 1 show the results returned by Zynla for a Search.
+
+
+
+
+
 ### Backend Servers
 1. Express Server with routes. 
 2. Search service a NodeJS instances, running on Docker. This core service interacts with the three search sources: Graph (Neo4J), Semantic, and Search Provider for a search job.
@@ -69,8 +75,16 @@ Collaborative Search Concept Ontology
 Team, Search 
 
 ### Communication
-Communication is essential for the success of collaborative search. Since mainstream web browsers and search engines don’t incorporate communication tools, Zynla incorporates Team Chat and Instant messaging as the communications channels during a collaborative search. 
+Communication is essential for the success of collaborative search. Since mainstream web browsers and search engines don’t incorporate communication tools, Zynla incorporates Team Chat and Instant messaging as the communication channels during a collaborative search. 
 
+### External API (Under Consideration)
+
+The proposed external APIs to be used by Zynla are:
+
+* Invite Service: Invite through Facebook, Google+, Twitter, LinkedIn
+* Authentication Service: OAuth2, Single Sign On. Facebook, Google 
+* Search: Google, Bing, Yahoo
+* Semantic Search: Oxygen (Under development in StackRoute)
 
 The following figure shows the high-level architecture of Zynla.
 
