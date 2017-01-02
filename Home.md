@@ -55,12 +55,12 @@ An end-user should be able to:
 * Collaborate with online team members during search in form of chats and Instant Messaging.
 * Blog, add links, and other resources in a pocket to arrive at the final objective of the search.
 
-The system for a search made by a user, should prioritize search results as:
+The system for a search made by a user, ranks results as:
 
 1. Documents matching the search (if) present in the team pocket.
 2. Documents matching the search (if) present in public pockets.
 3. Documents returned by the semantic search engine.
-4. Documents returned by the Search Provider (Google, Bing, Yahoo)
+4. Documents returned by public Search Provider (Google, Bing, Yahoo)
 
 ## High Level Architecture
 
