@@ -1,13 +1,30 @@
-# Project Zynla
-## Background
-Based on research [1], one primary design problem of search engines is its solitary nature. Searches take the form of an isolated interaction among the user and the search engine. Due to this drawback, search engines overlook the experience of users, which is useful for offering a more accurate result list in comparison to the others with similar preferences. The second inherent problem is one-size-fits-all, which means that irrespective of having different preferences, several users get the same results when they use the same query.
+# Zynla
+## Background and Motivation
+
+The magnitude of Web searches made by Internet users every day along with a rapidly expanding collection of heterogeneous documents without any moderation present challenges that all modern search engines continue to struggle with. 
+
+Based on research [1], the primary challenge of all modern Search engines is its solitary nature. Searches take the form of an isolated interaction among the user and the search engine. Due to this drawback, Search engines overlook the experience of users, which is useful for offering a more accurate result list in comparison to the others with similar preferences. The second inherent problem is one-size-fits-all, which means that irrespective of having different preferences, several users get the same results when they use the same query.
+
+Vague queries, impatient, and inexperience users are also some major challenges that search engines face.
+
+This project, code named Zynla is an attempt to address the need of a more natural and methodical search solution. Zynla analyzes search behavior of communities of like-minded users to provide relevant search results based on community preferences. 
+
+Zynla is based on the idea that appeared in the Technical Paper "[Applications and Innovations in Intelligent Systems XXI](http://www.amazon.in/Research-Development-Intelligent-Systems-Incorporating/dp/3319026208)" 
+
+"_Collaborative search is motivated by two key ideas. First, specialized search engines attract communities of users with similar information needs and so serve as a useful way to limit variations in search context. For example, a search field_
+_on an Car Web site is likely to attract queries with a car-related theme, and queries such as `jaguar' are more likely to relate to fast cars than to a wild elements. Second, by monitoring user selections for a query_
+_it is possible to build a model of query-page relevance based on the probability that a given page pj will be selected by a user when returned as a result for query qi._"
+
+Zynla combines both of these ideas in the form of a collaborative search platform that analyses the patterns of queries, results, and user selections from a given search interface.
 
 ## Objective
 To create a platform to search the Web collaboratively. 
-Provide relevant search results through collaborative activities and semantic search
-## Goal
 
-* Minimize search time to find relevant documents
+To provide relevant search results through collaborative activities combined with semantic search.
+## Goal
+The goal of Zynla are:
+
+* Minimize search time and effort to find relevant documents
 * Easily find relevant document with zero or minimal search expertise
 * Take advantage of search preferences of domain experts
 * Take advantage of diverse experience and expertise levels of community members on a subject matter
@@ -15,17 +32,17 @@ Provide relevant search results through collaborative activities and semantic se
 * Take advantage of semantic search capabilities
 
 ## Use Cases
-
-* Health/medicine: We needed to find information about iron deficiency and hypokalemia
-* Academic projects: We are looking for reference footage and images for a High School project
-* Travel: We are planning a trip to Alaska and all the details that go into it for a group of 10 of us”
-* Shopping: We are looking for a used car
-* Entertainment: We are searching for music on YouTube and lyrics
-* Home/family: We are searching for a line of descent traced continuously from an ancestor (genealogy)
-* Finance: We are researching different kinds of e-portfolios
-* Hotels/Restaurants: We are searching for local hotels and restaurants
-* Social events: We are planning a wedding
-* Technology: We are looking for printer parts for our business operation
+Some use cases for application of Zynla as a search solution are:
+* **Health/medicine**: We needed to find information about iron deficiency and hypokalemia
+* **Academic projects**: We are looking for reference footage and images for a High School project
+* **Travel**: We are planning a trip to Alaska and all the details that go into it for a group of 10 of us”
+* **Shopping**: We are looking for a used car
+* **Entertainment**: We are searching for music on YouTube and lyrics
+* **Home/family**: We are searching for a line of descent traced continuously from an ancestor (genealogy)
+* **Finance**: We are researching different kinds of e-portfolios
+* **Hotels/Restaurants**: We are searching for local hotels and restaurants
+* **Social events**: We are planning a wedding
+* **Technology**: We are looking for printer parts for our business operation
 
 ## Features
 
@@ -55,7 +72,7 @@ The Search Result UI Prototype in Figure 1 show the results returned by Zynla fo
 [[images/ui_search_result_prototype.PNG]]
 
 Figure 1: Search Result UI Prototype  
-As shown in the UI prototype above, results are sorted by priority as:
+As shown in the UI prototype above, results are sorted by priority in descending order as:
 * Results of team pocket 
 * Results of public pockets 
 * Results of semantic search 
@@ -154,7 +171,7 @@ Figure 5 shows the graph generated for multiple users, statements, and contexts.
 [[images/Second_Multiple_Entities_Graph.PNG]]
 
 Figure 5 shows the graph in Neo4J.
-
+[[images/Neo4J_Initial_Graph.PNG]]
 ## References
 
 1. (Resnick and Varian, 1997; Balabanovic and Sho-ham, 1997; Schafer et al., 1999; Jameson and Smyth, 2007; Smyth, 2007; Morris, 2008).
