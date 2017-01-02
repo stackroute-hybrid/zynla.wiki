@@ -106,10 +106,11 @@ As shown in the UI prototype above, a user can:
 * Delete a result (with appropriate permission set) 
 
 ### Backend Servers
-1. Express Server with routes. 
-2. Search service a NodeJS instances, running on Docker. This core service interacts with the three search sources: Graph (Neo4J), Semantic, and Search Provider for a search job.
-3. User service a NodeJS instances, running on Docker. This service handles user authentication, role-based access-control, and team management of the application using external authentication APIs and local MongoDB instance.
-3. Pocket service a NodeJS instances, running on Docker. This service manages search pockets stored in MongoDB.
+1. Express Server with routes and middleware functions. 
+2. Search Manager a NodeJS instances, running on Docker. Search Manager interacts with three services for a Search job: Zynla pocket crawler, Symantic searcher, and Web searcher. Search manager is also responsible for ranking results
+3. Zynla pocket searcher: A NodeJS instance, running on Docker that uses Neo4J  
+4. Semantic searcher: A NodeJS instances, running on Docker that uses semantic search engine 
+4. Web searcher: A NodeJS instances, running on Docker that uses public search engine  
  
 ### Backend Data Stores
 **Rediss**
